@@ -26,6 +26,8 @@ To get more information about the corpora in the system, you can use the followi
 
 # Queries
 
+The queries use mostly [the CQP query language](http://www.ims.uni-stuttgart.de/forschung/projekte/CorpusWorkbench/CQPTutorial/cqp-tutorial.2up.pdf)
+
 ## Concordance
 
 To get concordances for a query, run
@@ -33,8 +35,50 @@ To get concordances for a query, run
     query = '[pos="A"] "go" [pos="N"]'
     number, concordances = korppi.concordance(query, corpora)
 
-Optionally, you can specify _start_ and _end_ indices. **Note: This code will only return the first 1000 results**. The _number_ variable indicates the total number of results. To get **all** results, run
+Optionally, you can specify _start_ and _end_ indices. **Note: This code will only return the first 1000 results**. The _number_ variable indicates the total number of results. To get **all results**, run
 
     query = '[pos="A"] "go" [pos="N"]'
     number, concordances = korppi.all_concordances(query, corpora)
 
+## Statistics
+
+To get frequencies out of the system, run
+
+    query = '[pos="A"] "go" [pos="N"]'
+    results = korppi.statistics(query, corpora, "pos")
+
+This will group the results by _pos_
+
+## Trend diagram
+
+    query = '[pos="A"] "go" [pos="N"]'
+    results = korppi.trend_diagram(query, corpora, "pos")
+
+## Log-likelihood
+
+Log-likelihood takes two different queries and two different corpora in addition to a _groupby_ variable
+
+    query1 = '[pos="A"] "go" [pos="N"]'
+    query2 = '[pos="A"] "dago" [pos="N"]'
+    results = korppi.log_likelihood(self, query1, query2, corpora1, corpora2, "pos")
+
+This will group the results by _pos_
+
+## Word picture
+
+Word picture doesn't take a query but a word as its input
+
+    results = korppi.word_picture("go", corpora)
+
+## Word picture hits
+
+Word picture hits takes head, corpora, relation and sources (see word_picture results for more information)
+
+    results = korppi.word_picture_hits('villiinty\xe4..vb.1', corpora, "ADV", ["S24:16174044", "S24:2343136"])
+
+## Additional parameters
+
+All methods described above accept a dictionary of additional parameters _additional_parameters_ to see a list of parameters you can use the __list_additional_parameters__ method and pass the desired method name
+
+    print korppi.list_additional_parameters("log_likelihood")
+    >>> [u'[?] max = The maximum number of results', u'[?] incremental = true: Return results incrementally (as soon as the results for each corpus are ready) for a search from multiple corpora']
