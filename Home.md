@@ -20,7 +20,7 @@ You can also limit the corpora to the ones starting with a specific string
 
     corpora = korppi.list_corpora("SME")
 
-To get more information about the corpora in the system, you can use the following code, where corpora is a list of corpora you want to learn more about
+To get more information about the corpora in the system, you can use the following code, where _corpora_ is a list of corpora you want to learn more about
 
     corpora = korppi.corpus_information(corpora)
 
