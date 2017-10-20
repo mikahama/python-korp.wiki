@@ -22,7 +22,7 @@ You can also limit the corpora to the ones starting with a specific string
 
 To get more information about the corpora in the system, you can use the following code, where _corpora_ is a list of corpora you want to learn more about
 
-    corpora = korppi.corpus_information(corpora)
+    corpora_info = korppi.corpus_information(corpora)
 
 # Queries
 
