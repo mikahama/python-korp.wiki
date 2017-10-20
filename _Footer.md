@@ -1,1 +1,1 @@
-(C) [Mika Hämäläinen](https://mikakalevi.com) 2017
+(C) 2017 [Mika Hämäläinen](https://mikakalevi.com)
