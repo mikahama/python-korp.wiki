@@ -22,4 +22,19 @@ You can also limit the corpora to the ones starting with a specific string
 
 To get more information about the corpora in the system, you can use the following code, where corpora is a list of corpora you want to learn more about
 
-   corpora = korppi.corpus_information(corpora)
+    corpora = korppi.corpus_information(corpora)
+
+# Queries
+
+## Concordance
+
+To get concordances for a query, run
+
+    query = '[pos="A"] "go" [pos="N"]'
+    number, concordances = korppi.concordance(query, corpora)
+
+Optionally, you can specify _start_ and _end_ indices. **Note: This code will only return the first 1000 results**. The _number_ variable indicates the total number of results. To get **all** results, run
+
+    query = '[pos="A"] "go" [pos="N"]'
+    number, concordances = korppi.all_concordances(query, corpora)
+
