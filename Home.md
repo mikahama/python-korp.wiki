@@ -40,6 +40,15 @@ Optionally, you can specify _start_ and _end_ indices. **Note: This code will on
     query = '[pos="A"] "go" [pos="N"]'
     number, concordances = korppi.all_concordances(query, corpora)
 
+**Listing all corpora might yield a large list** that occupies too much RAM memory. In such a case you can pass *use_function_on_iteration* parameter to the *all_concordances()* method that points to a function that takes in a concordance list and an integer. If this parameter is set, *all_concordances()* will return an empty list once it finishes because the concordances have already been passed to the *use_function_on_iteration* parameter on each iteration. *all_concordances()* will get the concordances in batches of 1000 and for each batch, once returned from Korp, it will run the function pointed by *use_function_on_iteration*.
+
+    def my_batch_processor(concordances, iteration_number):
+        print "Iteration number", iteration_number
+        print "The first token", concordances["tokens"][0]
+    
+    query = '[pos="A"] "go" [pos="N"]'
+    number, concordances = korppi.all_concordances(query, corpora, use_function_on_iteration=my_batch_processor)
+
 ## Statistics
 
 To get frequencies out of the system, run
