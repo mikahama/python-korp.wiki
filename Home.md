@@ -3,7 +3,9 @@
 Before making any queries, you have to define which Korp to use. By default, the library knows kielipankki, språkbanken and GT. These can be passed as string to the costructor
 
     from korp.korp import Korp
-    korppi = Korp(service_name="GT")
+    korppi = Korp(service_name="GT")#Giellatekno
+    korppi = Korp(service_name="kielipankki")#Language Bank of Finland
+    korppi = Korp(service_name="språkbanken")#Language Bank of Sweden
 
 In case there's another provider with their own Korp, you can also pass the url to the Korp API.
 
